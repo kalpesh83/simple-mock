@@ -45,18 +45,12 @@ While proxy tools like Charles or Proxyman are great for intercepting and modify
 
 ## Getting Started
 
-### Prerequisites
-
-- Java 11 or higher
-- Gradle (wrapper included)
+- **IntelliJ IDEA** (recommended) - Download [IntelliJ IDEA](https://www.jetbrains.com/idea/) for better development experience with Kotlin code completion, debugging, and project management
 
 ### Running the Server
 
 1. Clone or download this repository
-2. Run the server:
-   ```bash
-   ./gradlew run
-   ```
+2. Run the server: Go to `main` in `Application.kt` and click on run button
 
 The server will start on `http://0.0.0.0:8080` by default.
 
@@ -77,6 +71,7 @@ ktor:
 1. Start the mock server
 2. In Charles Proxy, go to **Tools → Map Remote**
 3. Map your target API domain to `0.0.0.0:8080`
+   - **Important**: Make sure to use `http://` protocol (not `https://`) when mapping to the mock server
 4. All requests to the target API will now be routed to your mock server
 
 ### Setting Up with Proxyman
@@ -84,6 +79,7 @@ ktor:
 1. Start the mock server
 2. In Proxyman, go to **Tools → Map Local**
 3. Map your target API domain to `0.0.0.0:8080`
+   - **Important**: Make sure to use `http://` protocol (not `https://`) when mapping to the mock server
 4. Enable the mapping and start intercepting requests
 
 ## Adding Custom API Endpoints
@@ -147,17 +143,3 @@ post("api/submit") {
     call.respond(response)
 }
 ```
-
-## Project Structure
-
-```
-simple-mock/
-├── src/main/kotlin/
-│   ├── Application.kt          # Main application entry point
-│   ├── HTTP.kt                 # HTTP configuration (CORS, JSON, etc.)
-│   └── Routing.kt              # Define your API routes here
-├── src/main/resources/
-│   └── application.yaml        # Server configuration
-└── build.gradle.kts           # Project dependencies
-```
-
